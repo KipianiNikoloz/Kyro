@@ -1,0 +1,185 @@
+manifest_version: 1
+docs_version: 1.0.0
+last_updated: "2026-02-10"
+status: active
+
+purpose: "Index of /agents docs, roles, ownership, and change governance."
+scope:
+  - "Architecture and contract source-of-truth mapping"
+  - "Role ownership and responsibilities"
+  - "Dependency map for updates"
+  - "Doc evolution and quality gates"
+non_goals:
+  - "Implementing product features"
+  - "Replacing code-level API docs"
+  - "Pinning a single vendor stack"
+
+key_decisions:
+  - "ARCHITECTURE.md is canonical for topology and boundaries."
+  - "CONTRACTS.md is canonical for interface contracts."
+  - "Behavior changes require docs + tests + checklist updates."
+  - "Architectural and contract-level changes require ADRs."
+
+required_sections:
+  - Purpose
+  - Scope
+  - Non-goals
+  - Key decisions
+  - Checklists
+  - Examples
+
+owners:
+  primary_role: documentation_maintainer
+  backup_role: platform_architect
+
+roles:
+  platform_architect:
+    source: agents/ROLES.md
+    owner_team: Platform
+  backend_api_agent:
+    source: agents/ROLES.md
+    owner_team: Backend
+  ai_orchestration_agent:
+    source: agents/ROLES.md
+    owner_team: AI
+  frontend_ui_agent:
+    source: agents/ROLES.md
+    owner_team: Frontend
+  rag_agent:
+    source: agents/ROLES.md
+    owner_team: AI Platform
+  safety_security_agent:
+    source: agents/ROLES.md
+    owner_team: Security
+  testing_qa_agent:
+    source: agents/ROLES.md
+    owner_team: QA
+  observability_agent:
+    source: agents/ROLES.md
+    owner_team: SRE
+  documentation_maintainer:
+    source: agents/ROLES.md
+    owner_team: Engineering
+
+documents:
+  - id: readme
+    path: agents/README.md
+    owner_role: documentation_maintainer
+    purpose: Entrypoint and navigation
+  - id: roles
+    path: agents/ROLES.md
+    owner_role: documentation_maintainer
+    purpose: Role-based responsibilities
+  - id: architecture
+    path: agents/ARCHITECTURE.md
+    owner_role: platform_architect
+    purpose: Canonical MVP architecture and sequence
+    depends_on: [agents/CONTRACTS.md, agents/DATA_MODEL.md]
+  - id: contracts
+    path: agents/CONTRACTS.md
+    owner_role: backend_api_agent
+    purpose: API/SSE/action/diff contracts
+    depends_on: [agents/ARCHITECTURE.md, agents/AI_ORCHESTRATION.md]
+  - id: data_model
+    path: agents/DATA_MODEL.md
+    owner_role: backend_api_agent
+    purpose: DB schema and JSON conventions
+    depends_on: [agents/CONTRACTS.md, agents/BACKEND_API.md]
+  - id: rag
+    path: agents/RAG.md
+    owner_role: rag_agent
+    purpose: Curated ingestion/retrieval/citations
+    depends_on: [agents/ARCHITECTURE.md, agents/SAFETY.md]
+  - id: safety
+    path: agents/SAFETY.md
+    owner_role: safety_security_agent
+    purpose: Wellness-only safety boundary
+    depends_on: [agents/SECURITY.md, agents/AI_ORCHESTRATION.md]
+  - id: ai_orchestration
+    path: agents/AI_ORCHESTRATION.md
+    owner_role: ai_orchestration_agent
+    purpose: Agent/tool/module boundaries
+    depends_on: [agents/CONTRACTS.md, agents/RAG.md, agents/SAFETY.md]
+  - id: frontend_ui
+    path: agents/FRONTEND_UI.md
+    owner_role: frontend_ui_agent
+    purpose: UI architecture and quality bar
+    depends_on: [agents/CONTRACTS.md, agents/SECURITY.md]
+  - id: backend_api
+    path: agents/BACKEND_API.md
+    owner_role: backend_api_agent
+    purpose: FastAPI module and endpoint guidance
+    depends_on: [agents/CONTRACTS.md, agents/SECURITY.md]
+  - id: coding_standards
+    path: agents/CODING_STANDARDS.md
+    owner_role: documentation_maintainer
+    purpose: Python and TypeScript standards
+    depends_on: [agents/TESTING_QA.md]
+  - id: testing_qa
+    path: agents/TESTING_QA.md
+    owner_role: testing_qa_agent
+    purpose: Test strategy and DoD gates
+    depends_on: [agents/CONTRACTS.md, agents/CODING_STANDARDS.md]
+  - id: security
+    path: agents/SECURITY.md
+    owner_role: safety_security_agent
+    purpose: Security requirements and checklists
+    depends_on: [agents/BACKEND_API.md, agents/CONTRACTS.md]
+  - id: observability
+    path: agents/OBSERVABILITY.md
+    owner_role: observability_agent
+    purpose: Metrics/logging/tracing/evaluation
+    depends_on: [agents/BACKEND_API.md, agents/TESTING_QA.md]
+  - id: evolution
+    path: agents/EVOLUTION.md
+    owner_role: documentation_maintainer
+    purpose: Versioning and update process
+    depends_on: [agents/MANIFEST.yaml, agents/templates/ADR_TEMPLATE.md, agents/templates/PR_CHECKLIST.md]
+  - id: decisions_readme
+    path: agents/decisions/README.md
+    owner_role: documentation_maintainer
+    purpose: ADR storage conventions
+  - id: adr_template
+    path: agents/templates/ADR_TEMPLATE.md
+    owner_role: documentation_maintainer
+    purpose: Standard ADR template
+  - id: pr_checklist
+    path: agents/templates/PR_CHECKLIST.md
+    owner_role: documentation_maintainer
+    purpose: PR Definition of Done
+
+domains: [nutrition, fitness, health]
+
+tool_registry:
+  nutrition: [ComputeNutritionTargets, GenerateMealPlan, SwapMeal, AdjustMacros, GenerateShoppingList]
+  fitness: [GenerateTrainingProgram, ProgressionStep, SwapExercise, AdjustVolume, AdjustIntensity]
+  health: [RecommendSleepWindow, ProposeHabits, ScheduleHabit]
+
+quality_tooling_recommendations:
+  python: [ruff, black, mypy, pytest]
+  typescript: [eslint, prettier, typecheck, vitest]
+  optional_ui_e2e: [playwright]
+
+ci_minimum: [lint, typecheck, tests]
+
+change_control:
+  evolution_doc: agents/EVOLUTION.md
+  adr_directory: agents/decisions
+  adr_template: agents/templates/ADR_TEMPLATE.md
+  pr_checklist: agents/templates/PR_CHECKLIST.md
+  required_for_contract_change:
+    - "Update contracts and impacted docs"
+    - "Add/update tests"
+    - "Create ADR"
+    - "Bump docs_version when scope warrants"
+
+checklists:
+  - "Manifest paths are valid"
+  - "All required docs are listed"
+  - "Owner role is set per doc"
+  - "Dependencies updated when contracts change"
+  - "docs_version and last_updated are current"
+
+examples:
+  - "Adding a new domain: update domains, tool_registry, docs, dependencies"
+  - "Splitting module into service: add ADR and update architecture/backend/contracts docs"
