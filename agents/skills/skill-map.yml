@@ -1,0 +1,140 @@
+﻿version: 1
+generated_on: "2026-02-11"
+source_root: agents
+skill_root: agents/skills
+
+term_aliases:
+  confirmation_before_mutation:
+    aliases: [requires_confirmation, confirmation-before-apply, explicit confirmation]
+  transactional_apply:
+    aliases: [all-or-nothing apply, atomic apply]
+  plan_diff_preview:
+    aliases: [plan_diff, diff preview]
+  curated_rag:
+    aliases: [curated-only rag, curated ingestion]
+  deterministic_tools:
+    aliases: [tool determinism, deterministic logic in tools]
+  safety_modes:
+    aliases: [normal, restricted_read_only, refuse]
+  contract_surface:
+    aliases: [rest contract, sse contract, action envelope]
+
+skills:
+  - source: agents/README.md
+    skill: agents/skills/README.skill.md
+    skill_id: agents-operating-manual-execution
+    tags: [governance, navigation, source-of-truth]
+    depends_on_skills: [agents-manifest-governance, role-ownership-handoffs]
+
+  - source: agents/MANIFEST.yaml
+    skill: agents/skills/MANIFEST.skill.md
+    skill_id: agents-manifest-governance
+    tags: [governance, manifest, dependency-map]
+    depends_on_skills: [agents-operating-manual-execution, agents-doc-evolution]
+
+  - source: agents/ROLES.md
+    skill: agents/skills/ROLES.skill.md
+    skill_id: role-ownership-handoffs
+    tags: [governance, ownership, handoff]
+    depends_on_skills: [agents-operating-manual-execution]
+
+  - source: agents/EVOLUTION.md
+    skill: agents/skills/EVOLUTION.skill.md
+    skill_id: agents-doc-evolution
+    tags: [governance, versioning, adr]
+    depends_on_skills: [agents-manifest-governance, adr-authoring-standard, adr-log-management]
+
+  - source: agents/decisions/README.md
+    skill: agents/skills/README-decisions.skill.md
+    skill_id: adr-log-management
+    tags: [governance, adr, lifecycle]
+    depends_on_skills: [adr-authoring-standard]
+
+  - source: agents/templates/ADR_TEMPLATE.md
+    skill: agents/skills/ADR_TEMPLATE.skill.md
+    skill_id: adr-authoring-standard
+    tags: [template, adr, architecture-decision]
+    depends_on_skills: [agents-doc-evolution]
+
+  - source: agents/templates/PR_CHECKLIST.md
+    skill: agents/skills/PR_CHECKLIST.skill.md
+    skill_id: pr-merge-gate-compliance
+    tags: [delivery, qa-gate, merge]
+    depends_on_skills:
+      - contract-diff-integrity
+      - backend-api-delivery
+      - frontend-app-shell-ux-compliance
+      - testing-qa-gatekeeping
+      - application-security-controls
+
+  - source: agents/ARCHITECTURE.md
+    skill: agents/skills/ARCHITECTURE.skill.md
+    skill_id: mvp-architecture-governance
+    tags: [architecture, boundaries, interaction-model]
+    depends_on_skills: [contract-diff-integrity, ai-orchestration-boundary-enforcement]
+
+  - source: agents/AI_ORCHESTRATION.md
+    skill: agents/skills/AI_ORCHESTRATION.skill.md
+    skill_id: ai-orchestration-boundary-enforcement
+    tags: [orchestration, tools, safety-gating]
+    depends_on_skills: [curated-rag-operations, wellness-safety-enforcement, contract-diff-integrity]
+
+  - source: agents/CONTRACTS.md
+    skill: agents/skills/CONTRACTS.skill.md
+    skill_id: contract-diff-integrity
+    tags: [contracts, sse, actions, idempotency]
+    depends_on_skills: [backend-api-delivery, frontend-app-shell-ux-compliance, testing-qa-gatekeeping]
+
+  - source: agents/DATA_MODEL.md
+    skill: agents/skills/DATA_MODEL.skill.md
+    skill_id: data-model-governance
+    tags: [data-model, migrations, json-schema]
+    depends_on_skills: [contract-diff-integrity, backend-api-delivery, testing-qa-gatekeeping]
+
+  - source: agents/BACKEND_API.md
+    skill: agents/skills/BACKEND_API.skill.md
+    skill_id: backend-api-delivery
+    tags: [backend, fastapi, transactions]
+    depends_on_skills: [contract-diff-integrity, application-security-controls, observability-evaluation-operations]
+
+  - source: agents/FRONTEND_UI.md
+    skill: agents/skills/FRONTEND_UI.skill.md
+    skill_id: frontend-app-shell-ux-compliance
+    tags: [frontend, ux, accessibility, diff-preview]
+    depends_on_skills: [contract-diff-integrity, testing-qa-gatekeeping]
+
+  - source: agents/CODING_STANDARDS.md
+    skill: agents/skills/CODING_STANDARDS.skill.md
+    skill_id: engineering-standards-enforcement
+    tags: [coding-standards, typing, maintainability]
+    depends_on_skills: [testing-qa-gatekeeping]
+
+  - source: agents/TESTING_QA.md
+    skill: agents/skills/TESTING_QA.skill.md
+    skill_id: testing-qa-gatekeeping
+    tags: [testing, regression, golden-conversations]
+    depends_on_skills: [contract-diff-integrity, ai-orchestration-boundary-enforcement]
+
+  - source: agents/SECURITY.md
+    skill: agents/skills/SECURITY.skill.md
+    skill_id: application-security-controls
+    tags: [security, authz, validation, idempotency]
+    depends_on_skills: [backend-api-delivery, contract-diff-integrity, observability-evaluation-operations]
+
+  - source: agents/SAFETY.md
+    skill: agents/skills/SAFETY.skill.md
+    skill_id: wellness-safety-enforcement
+    tags: [safety, refusal-policy, harm-prevention]
+    depends_on_skills: [ai-orchestration-boundary-enforcement, testing-qa-gatekeeping]
+
+  - source: agents/RAG.md
+    skill: agents/skills/RAG.skill.md
+    skill_id: curated-rag-operations
+    tags: [rag, ingestion, retrieval, citations]
+    depends_on_skills: [ai-orchestration-boundary-enforcement, contract-diff-integrity, application-security-controls]
+
+  - source: agents/OBSERVABILITY.md
+    skill: agents/skills/OBSERVABILITY.skill.md
+    skill_id: observability-evaluation-operations
+    tags: [observability, metrics, tracing, alerts]
+    depends_on_skills: [backend-api-delivery, testing-qa-gatekeeping, application-security-controls]

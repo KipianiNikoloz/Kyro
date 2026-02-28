@@ -1,6 +1,6 @@
 # MVP Architecture Source of Truth
-Version: 1.0.0
-Last Updated: 2026-02-10
+Version: 1.0.1
+Last Updated: 2026-02-28
 Owner Role: `platform_architect`
 
 ## Purpose
@@ -291,7 +291,8 @@ repo/
             fitness.system.md
             health.system.md
             shared.policy.md
-      migrations/
+      alembic/
+        versions/
   content/
     nutrition/
     fitness/

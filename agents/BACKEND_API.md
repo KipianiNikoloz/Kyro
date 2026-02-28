@@ -1,6 +1,6 @@
 # Backend API Implementation Guide
-Version: 1.0.0
-Last Updated: 2026-02-10
+Version: 1.0.1
+Last Updated: 2026-02-28
 Owner Role: `backend_api_agent`
 
 ## Purpose
@@ -46,6 +46,12 @@ Dependency rules:
 - `modules/*` MAY depend on `core/*`.
 - `ai/*` MAY depend on typed service interfaces.
 - `modules/*` MUST NOT depend on frontend code.
+
+## Database migrations
+- Alembic is the migration system of record for backend schema evolution.
+- Migration environment lives under `services/api/alembic/`.
+- Revision files MUST be created in `services/api/alembic/versions/`.
+- API/schema changes that modify persistence MUST include an Alembic revision and tests.
 
 ## Endpoint responsibilities
 ### Auth
