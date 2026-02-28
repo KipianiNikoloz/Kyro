@@ -1,0 +1,25 @@
+name: kyro-local
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: kyro-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kyro}
+      POSTGRES_USER: ${POSTGRES_USER:-kyro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kyro_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - kyro_postgres_data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kyro} -d ${POSTGRES_DB:-kyro}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  kyro_postgres_data:
